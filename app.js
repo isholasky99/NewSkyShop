@@ -305,6 +305,32 @@ function formatPrice(price) {
   return '₦' + price.toLocaleString('en-NG', { minimumFractionDigits: 2 });
 }
 
+// ===== PROPERTY SEARCH TAB SWITCHING =====
+function switchPropertyTab(tab) {
+  // Update active tab
+  document.querySelectorAll('.property-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.property-tab[data-tab="${tab}"]`)?.classList.add('active');
+
+  // Update hidden input
+  const listingInput = document.getElementById('listingTypeInput');
+  if (listingInput) listingInput.value = tab;
+
+  // Show/hide property preview grids
+  document.querySelectorAll('.property-preview-grid').forEach(grid => {
+    grid.style.display = 'none';
+  });
+  const activeGrid = document.getElementById(`propertyPreview-${tab}`);
+  if (activeGrid) activeGrid.style.display = 'grid';
+
+  // Update "View All" button
+  const viewAllBtn = document.getElementById('viewAllPropertiesBtn');
+  if (viewAllBtn) {
+    const labels = { buy: 'Buy', sell: 'Sell', rent: 'Rent' };
+    viewAllBtn.href = `properties.php?listing_type=${tab}`;
+    viewAllBtn.textContent = `View All ${labels[tab]} Properties →`;
+  }
+}
+
 function generateStars(rating) {
   let stars = '';
   for (let i = 1; i <= 5; i++) {

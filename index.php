@@ -151,6 +151,140 @@ if (isLoggedIn()) {
     </div>
   </section>
 
+  <!-- Property Search Section -->
+  <section class="property-search-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Find Your Perfect Property</h2>
+        <p>Search through our exclusive listings to buy, sell, or rent your dream property</p>
+      </div>
+      <div class="property-search-widget">
+        <div class="property-tabs">
+          <button class="property-tab active" data-tab="buy" onclick="switchPropertyTab('buy')">
+            <span class="tab-icon">🏠</span> Buy
+          </button>
+          <button class="property-tab" data-tab="sell" onclick="switchPropertyTab('sell')">
+            <span class="tab-icon">💰</span> Sell
+          </button>
+          <button class="property-tab" data-tab="rent" onclick="switchPropertyTab('rent')">
+            <span class="tab-icon">🔑</span> Rent
+          </button>
+        </div>
+        <form class="property-search-form" id="propertySearchForm" action="properties.php" method="GET">
+          <input type="hidden" name="listing_type" id="listingTypeInput" value="buy">
+          <div class="property-search-fields">
+            <div class="search-field">
+              <label for="searchLocation">📍 Location</label>
+              <select name="location" id="searchLocation">
+                <option value="">All Locations</option>
+                <?php
+                try {
+                    $locStmt = $pdo->query("SELECT DISTINCT location FROM properties WHERE status = 'available' ORDER BY location");
+                    while ($loc = $locStmt->fetch()) {
+                        echo '<option value="' . htmlspecialchars($loc['location']) . '">' . htmlspecialchars($loc['location']) . '</option>';
+                    }
+                } catch (PDOException $e) {
+                    // Properties table may not exist yet
+                }
+                ?>
+              </select>
+            </div>
+            <div class="search-field">
+              <label for="searchPropertyType">🏗 Property Type</label>
+              <select name="property_type" id="searchPropertyType">
+                <option value="">All Types</option>
+                <?php
+                try {
+                    $typeStmt = $pdo->query("SELECT DISTINCT property_type FROM properties WHERE status = 'available' ORDER BY property_type");
+                    while ($type = $typeStmt->fetch()) {
+                        echo '<option value="' . htmlspecialchars($type['property_type']) . '">' . htmlspecialchars($type['property_type']) . '</option>';
+                    }
+                } catch (PDOException $e) {
+                    // Properties table may not exist yet
+                }
+                ?>
+              </select>
+            </div>
+            <div class="search-field">
+              <label for="searchBudget">💵 Budget Range</label>
+              <select name="budget" id="searchBudget">
+                <option value="">Any Budget</option>
+                <option value="0-5000000">Under ₦5M</option>
+                <option value="5000000-20000000">₦5M - ₦20M</option>
+                <option value="20000000-50000000">₦20M - ₦50M</option>
+                <option value="50000000-100000000">₦50M - ₦100M</option>
+                <option value="100000000-999999999">Above ₦100M</option>
+              </select>
+            </div>
+            <div class="search-field search-field-btn">
+              <button type="submit" class="btn-property-search">
+                🔍 Search Properties
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Featured Properties Preview -->
+      <div class="property-preview-section">
+        <?php
+        $listingTypes = ['buy', 'sell', 'rent'];
+        foreach ($listingTypes as $lt):
+            try {
+                $featStmt = $pdo->prepare("SELECT * FROM properties WHERE listing_type = :lt AND status = 'available' ORDER BY featured DESC, created_at DESC LIMIT 3");
+                $featStmt->execute([':lt' => $lt]);
+                $featuredProps = $featStmt->fetchAll();
+            } catch (PDOException $e) {
+                $featuredProps = [];
+            }
+        ?>
+        <div class="property-preview-grid" id="propertyPreview-<?php echo $lt; ?>" style="display: <?php echo $lt === 'buy' ? 'grid' : 'none'; ?>;">
+          <?php if (empty($featuredProps)): ?>
+            <div class="no-properties">
+              <p>No properties available for <?php echo ucfirst($lt); ?> at the moment.</p>
+            </div>
+          <?php else: ?>
+            <?php foreach ($featuredProps as $prop): ?>
+            <div class="property-card">
+              <div class="property-card-image">
+                <img src="<?php echo htmlspecialchars($prop['image_url']); ?>" alt="<?php echo htmlspecialchars($prop['title']); ?>">
+                <span class="property-listing-badge badge-<?php echo $lt; ?>"><?php echo ucfirst($lt); ?></span>
+                <?php if ($prop['featured']): ?>
+                  <span class="property-featured-badge">Featured</span>
+                <?php endif; ?>
+              </div>
+              <div class="property-card-body">
+                <h3 class="property-title"><?php echo htmlspecialchars($prop['title']); ?></h3>
+                <p class="property-location">📍 <?php echo htmlspecialchars($prop['location']); ?></p>
+                <div class="property-meta">
+                  <?php if ($prop['bedrooms'] > 0): ?>
+                    <span>🛏 <?php echo $prop['bedrooms']; ?> Beds</span>
+                  <?php endif; ?>
+                  <?php if ($prop['bathrooms'] > 0): ?>
+                    <span>🚿 <?php echo $prop['bathrooms']; ?> Baths</span>
+                  <?php endif; ?>
+                  <?php if ($prop['area_sqft'] > 0): ?>
+                    <span>📐 <?php echo number_format($prop['area_sqft']); ?> sqft</span>
+                  <?php endif; ?>
+                </div>
+                <div class="property-price">
+                  ₦<?php echo number_format($prop['price'], 0); ?>
+                  <?php if ($lt === 'rent'): ?><span class="price-period">/year</span><?php endif; ?>
+                </div>
+                <a href="properties.php?listing_type=<?php echo $lt; ?>" class="btn-view-property">View Details →</a>
+              </div>
+            </div>
+            <?php endforeach; ?>
+          <?php endif; ?>
+        </div>
+        <?php endforeach; ?>
+        <div class="property-view-all">
+          <a href="properties.php?listing_type=buy" class="btn btn-primary" id="viewAllPropertiesBtn">View All Buy Properties →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Categories Section -->
   <section class="categories">
     <div class="container">
