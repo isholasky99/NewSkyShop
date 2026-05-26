@@ -30,14 +30,14 @@ function renderCartPage() {
       <td data-label="Price" class="cart-price">${formatPrice(item.price)}</td>
       <td data-label="Quantity">
         <div class="qty-control">
-          <button onclick="updateCartQty('${item.id}', -1)">−</button>
-          <input type="number" value="${item.quantity}" min="1" id="cart-qty-${item.id}" onchange="setCartQty('${item.id}', this.value)">
-          <button onclick="updateCartQty('${item.id}', 1)">+</button>
+          <button onclick="updateCartQty(${item.id}, -1)">−</button>
+          <input type="number" value="${item.quantity}" min="1" id="cart-qty-${item.id}" onchange="setCartQty(${item.id}, this.value)">
+          <button onclick="updateCartQty(${item.id}, 1)">+</button>
         </div>
       </td>
       <td data-label="Total" class="cart-total-price">${formatPrice(item.price * item.quantity)}</td>
       <td data-label="">
-        <button class="cart-remove" onclick="removeCartItem('${item.id}')">✕</button>
+        <button class="cart-remove" onclick="removeCartItem(${item.id})">✕</button>
       </td>
     </tr>
   `).join('');

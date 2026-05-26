@@ -14,8 +14,6 @@ if (!is_dir($uploadsDir)) {
 $action = $_GET['action'] ?? 'list';
 $message = '';
 $error = '';
-$message = '';
-$error = '';
 
 $userCount = 0;
 $adminCount = 0;
@@ -87,7 +85,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $original_price = $_POST['original_price'] ? floatval($_POST['original_price']) : null;
         $category = trim($_POST['category'] ?? '');
         $stock = intval($_POST['stock'] ?? 0);
-        $rating = intval($_POST['rating'] ?? 0);
         $rating = intval($_POST['rating'] ?? 0);
         $image_url = '';
 

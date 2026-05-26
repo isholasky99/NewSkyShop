@@ -16,7 +16,6 @@ if (isLoggedIn()) {
   <title>Shopping Cart - SkyShop</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="responsive.css">
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
 

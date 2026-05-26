@@ -18,10 +18,9 @@ $userFirstName = htmlspecialchars($user['first_name']);
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Account - ShopCart</title>
+  <title>My Account - SkyShop</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="responsive.css">
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
 
@@ -43,7 +42,7 @@ $userFirstName = htmlspecialchars($user['first_name']);
   <!-- Navbar -->
   <nav class="navbar">
     <div class="container">
-      <a href="index.php" class="navbar-brand"><span class="brand-icon">🛍</span>ShopCart</a>
+      <a href="index.php" class="navbar-brand"><span class="brand-icon">🛍</span>SkyShop</a>
       <div class="nav-links">
         <a href="index.php">Home</a>
         <a href="shop.php">Shop</a>
@@ -65,7 +64,7 @@ $userFirstName = htmlspecialchars($user['first_name']);
   <div class="mobile-nav-overlay"></div>
   <div class="mobile-nav">
     <div class="mobile-nav-header">
-      <a href="index.php" class="navbar-brand"><span class="brand-icon">🛍</span>ShopCart</a>
+      <a href="index.php" class="navbar-brand"><span class="brand-icon">🛍</span>SkyShop</a>
       <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
     </div>
     <?php if ($userFirstName): ?>
@@ -74,7 +73,7 @@ $userFirstName = htmlspecialchars($user['first_name']);
       </div>
     <?php endif; ?>
     <div class="mobile-nav-links">
-      <a href="index.php" class="active">Home</a>
+      <a href="index.php">Home</a>
       <a href="shop.php">Shop</a>
       <a href="about.php">About</a>
       <a href="contact.php">Contact</a>
@@ -242,7 +241,7 @@ $userFirstName = htmlspecialchars($user['first_name']);
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.php" class="navbar-brand"><span class="brand-icon">🛍</span>ShopCart</a>
+          <a href="index.php" class="navbar-brand"><span class="brand-icon">🛍</span>SkyShop</a>
           <p>Your one-stop online store for premium fashion, footwear, and accessories. Quality meets affordability in every piece we offer.</p>
           <div class="footer-social"><a href="#">📘</a><a href="#">🐦</a><a href="#">📷</a><a href="#">💼</a></div>
         </div>

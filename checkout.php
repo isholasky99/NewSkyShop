@@ -16,7 +16,6 @@ if (isLoggedIn()) {
   <title>Checkout - SkyShop</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="responsive.css">
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
 
@@ -47,7 +46,12 @@ if (isLoggedIn()) {
       </div>
       <div class="nav-actions">
         <a href="cart.php" class="nav-cart">🛒<span class="cart-count">0</span></a>
-        <a href="login.php" class="btn btn-primary btn-sm">Sign In</a>
+        <?php if ($userFirstName): ?>
+          <span style="font-size: 0.9rem; color: var(--gray-600); margin-right: 0.75rem;">Hello, <strong style="color: var(--primary);"><?php echo $userFirstName; ?></strong></span>
+          <a href="login.php?action=logout" class="btn btn-outline btn-sm">Logout</a>
+        <?php else: ?>
+          <a href="login.php" class="btn btn-primary btn-sm">Sign In</a>
+        <?php endif; ?>
       </div>
       <button class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
     </div>

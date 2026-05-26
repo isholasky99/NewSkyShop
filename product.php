@@ -36,7 +36,6 @@ $nextId = $nextStmt->fetchColumn();
   <title>Product Detail - SkyShop</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="responsive.css">
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
 
@@ -366,7 +365,7 @@ $nextId = $nextStmt->fetchColumn();
         <p>&copy; 2026 Isholasky. All rights reserved.</p>
         <!-- <div class="footer-payments"><span>💳</span>
           <span>VISA</span>
-          span>MC</span>
+          <span>MC</span>
           <span>VERVE</span>
         </div> -->
       </div>

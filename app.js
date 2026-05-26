@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Wishlist button states
   document.querySelectorAll('.product-wishlist').forEach(btn => {
-    const id = btn.dataset.id;
+    const id = btn.dataset.id ? parseInt(btn.dataset.id) : null;
     if (id && Wishlist.hasItem(id)) {
       btn.classList.add('active');
     }

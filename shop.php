@@ -49,10 +49,9 @@ $totalPages = ($total > 0) ? (int)ceil($total / $perPage) : 1;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shop - ShopCart</title>
+  <title>Shop - SkyShop</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="responsive.css">
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
 
@@ -101,7 +100,7 @@ $totalPages = ($total > 0) ? (int)ceil($total / $perPage) : 1;
   <div class="mobile-nav-overlay"></div>
   <div class="mobile-nav">
     <div class="mobile-nav-header">
-      <a href="index.php" class="navbar-brand"><span class="brand-icon">🛍</span>ShopCart</a>
+      <a href="index.php" class="navbar-brand"><span class="brand-icon">🛍</span>SkyShop</a>
       <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
     </div>
     <?php if ($userFirstName): ?>
@@ -299,25 +298,28 @@ $totalPages = ($total > 0) ? (int)ceil($total / $perPage) : 1;
           </div>
 
           <!-- Pagination -->
+          <?php
+            $paginationParams = $selectedCategory ? '&category=' . urlencode($selectedCategory) : '';
+          ?>
           <div class="pagination">
             <?php if ($page <= 1): ?>
               <button class="pagination-btn disabled">← Previous</button>
             <?php else: ?>
-              <a href="shop.php?page=<?php echo $page - 1; ?>" class="pagination-btn">← Previous</a>
+              <a href="shop.php?page=<?php echo $page - 1; ?><?php echo $paginationParams; ?>" class="pagination-btn">← Previous</a>
             <?php endif; ?>
 
             <?php for ($p = 1; $p <= $totalPages; $p++): ?>
               <?php if ($p == $page): ?>
                 <button class="pagination-btn active"><?php echo $p; ?></button>
               <?php else: ?>
-                <a href="shop.php?page=<?php echo $p; ?>" class="pagination-btn"><?php echo $p; ?></a>
+                <a href="shop.php?page=<?php echo $p; ?><?php echo $paginationParams; ?>" class="pagination-btn"><?php echo $p; ?></a>
               <?php endif; ?>
             <?php endfor; ?>
 
             <?php if ($page >= $totalPages): ?>
               <button class="pagination-btn disabled">Next →</button>
             <?php else: ?>
-              <a href="shop.php?page=<?php echo $page + 1; ?>" class="pagination-btn">Next →</a>
+              <a href="shop.php?page=<?php echo $page + 1; ?><?php echo $paginationParams; ?>" class="pagination-btn">Next →</a>
             <?php endif; ?>
           </div>
         </div>

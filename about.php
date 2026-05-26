@@ -16,7 +16,6 @@ if (isLoggedIn()) {
   <title>About Us - SkyShop</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="responsive.css">
-<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
 
@@ -234,7 +233,7 @@ if (isLoggedIn()) {
             <li><a href="contact.php">Contact</a></li>
             <li><a href="account.php">My Account</a></li></ul></div>
         <div class="footer-col"><h4>Customer Service</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping & Delivery</a></li><li><a href="#">Returns & Exchanges</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
-        <div class="footer-col"><h4>Contact Us</h4><ul class="footer-contact"><li><span class="icon">📍</span><span>42,Alafia Street, Sawmill Area, Ilorin, Kwara State. Nigeria</span></li><li><span class="icon">📞</span><span>+234 816 734 4975</span></li><li><span class="icon">✉️</span><span>isholasky99gmail.com</span></li><li><span class="icon">🕐</span><span>Mon - Sat: 8AM - 8PM</span></li></ul></div>
+        <div class="footer-col"><h4>Contact Us</h4><ul class="footer-contact"><li><span class="icon">📍</span><span>42,Alafia Street, Sawmill Area, Ilorin, Kwara State. Nigeria</span></li><li><span class="icon">📞</span><span>+234 816 734 4975</span></li><li><span class="icon">✉️</span><span>isholasky99@gmail.com</span></li><li><span class="icon">🕐</span><span>Mon - Sat: 8AM - 8PM</span></li></ul></div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Isholasky. All rights reserved.</p>
